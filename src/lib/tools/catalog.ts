@@ -174,6 +174,38 @@ export const CATEGORIES: ToolCategory[] = [
 
 export const TOOLS: ToolDef[] = [
   {
+    id: "packaging-symbols",
+    slug: "packaging-symbols",
+    category: "design-print",
+    name: {
+      ru: "Генератор маркировки упаковки",
+      en: "Packaging marking generator",
+      uz: "Qadoq markalash generatori",
+    },
+    description: {
+      ru: "178 официальных знаков упаковки (ГОСТ 14192, ISO 780, коды 01–98, косметика, текстиль, медицина, электроника, ДОПОГ/ADR, ЕАС, Эко, GHS) с конструктором и экспортом в SVG, PNG и PDF.",
+      en: "178 official packaging symbols (ISO 780, GOST 14192, recycling 01–98, cosmetics, textile, medical, electronics, ADR, EAC, Eco, GHS) with strip builder and SVG, PNG, PDF export.",
+      uz: "178 ta rasmiy qadoq belgilari (GOST 14192, ISO 780, 01–98, kosmetika, tekstil, tibbiyot, elektronika, ADR, EAC, Eko, GHS) va SVG, PNG, PDF eksport konstruktori.",
+    },
+    keywords: [
+      "знаки упаковки",
+      "манипуляционные знаки",
+      "маркировка упаковки",
+      "гост 14192",
+      "iso 780",
+      "петля мебиуса",
+      "pap 20",
+      "хрупкое",
+      "беречь от влаги",
+      "packaging symbols",
+      "qadoq belgilari",
+    ],
+    icon: "PackageCheck",
+    featured: true,
+    available: true,
+    releasedAt: "2026-11-28",
+  },
+  {
     id: "qr-generator",
     slug: "qr-generator",
     category: "design-print",

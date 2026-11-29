@@ -37,6 +37,7 @@ const LOCALIZED_TOOL_SLUGS = new Set([
   "uuid-generator",
   "truck-fuel-calculator",
   "math-solver",
+  "packaging-symbols",
 ]);
 const LOCALIZED_INFO_PAGES = new Set(["about", "contact"]);
 

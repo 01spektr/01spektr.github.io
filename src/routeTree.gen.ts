@@ -35,6 +35,7 @@ import { Route as RuToolsCustomsCalculatorRouteImport } from './routes/ru_.tools
 import { Route as RuToolsImageResizeRouteImport } from './routes/ru_.tools.image-resize'
 import { Route as RuToolsLoanCalculatorRouteImport } from './routes/ru_.tools.loan-calculator'
 import { Route as RuToolsMathSolverRouteImport } from './routes/ru_.tools.math-solver'
+import { Route as RuToolsPackagingSymbolsRouteImport } from './routes/ru_.tools.packaging-symbols'
 import { Route as RuToolsQrGeneratorRouteImport } from './routes/ru_.tools.qr-generator'
 import { Route as RuToolsRoofCalculatorRouteImport } from './routes/ru_.tools.roof-calculator'
 import { Route as RuToolsSmartCalendarRouteImport } from './routes/ru_.tools.smart-calendar'
@@ -52,6 +53,7 @@ import { Route as UzToolsCustomsCalculatorRouteImport } from './routes/uz_.tools
 import { Route as UzToolsImageResizeRouteImport } from './routes/uz_.tools.image-resize'
 import { Route as UzToolsLoanCalculatorRouteImport } from './routes/uz_.tools.loan-calculator'
 import { Route as UzToolsMathSolverRouteImport } from './routes/uz_.tools.math-solver'
+import { Route as UzToolsPackagingSymbolsRouteImport } from './routes/uz_.tools.packaging-symbols'
 import { Route as UzToolsQrGeneratorRouteImport } from './routes/uz_.tools.qr-generator'
 import { Route as UzToolsRoofCalculatorRouteImport } from './routes/uz_.tools.roof-calculator'
 import { Route as UzToolsSmartCalendarRouteImport } from './routes/uz_.tools.smart-calendar'
@@ -192,6 +194,11 @@ const RuToolsMathSolverRoute = RuToolsMathSolverRouteImport.update({
   path: '/ru/tools/math-solver',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RuToolsPackagingSymbolsRoute = RuToolsPackagingSymbolsRouteImport.update({
+  id: '/ru_/tools/packaging-symbols',
+  path: '/ru/tools/packaging-symbols',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RuToolsQrGeneratorRoute = RuToolsQrGeneratorRouteImport.update({
   id: '/ru_/tools/qr-generator',
   path: '/ru/tools/qr-generator',
@@ -280,6 +287,11 @@ const UzToolsMathSolverRoute = UzToolsMathSolverRouteImport.update({
   path: '/uz/tools/math-solver',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UzToolsPackagingSymbolsRoute = UzToolsPackagingSymbolsRouteImport.update({
+  id: '/uz_/tools/packaging-symbols',
+  path: '/uz/tools/packaging-symbols',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UzToolsQrGeneratorRoute = UzToolsQrGeneratorRouteImport.update({
   id: '/uz_/tools/qr-generator',
   path: '/uz/tools/qr-generator',
@@ -350,6 +362,7 @@ export interface FileRoutesByFullPath {
   '/ru/tools/image-resize': typeof RuToolsImageResizeRoute
   '/ru/tools/loan-calculator': typeof RuToolsLoanCalculatorRoute
   '/ru/tools/math-solver': typeof RuToolsMathSolverRoute
+  '/ru/tools/packaging-symbols': typeof RuToolsPackagingSymbolsRoute
   '/ru/tools/qr-generator': typeof RuToolsQrGeneratorRoute
   '/ru/tools/roof-calculator': typeof RuToolsRoofCalculatorRoute
   '/ru/tools/smart-calendar': typeof RuToolsSmartCalendarRoute
@@ -367,6 +380,7 @@ export interface FileRoutesByFullPath {
   '/uz/tools/image-resize': typeof UzToolsImageResizeRoute
   '/uz/tools/loan-calculator': typeof UzToolsLoanCalculatorRoute
   '/uz/tools/math-solver': typeof UzToolsMathSolverRoute
+  '/uz/tools/packaging-symbols': typeof UzToolsPackagingSymbolsRoute
   '/uz/tools/qr-generator': typeof UzToolsQrGeneratorRoute
   '/uz/tools/roof-calculator': typeof UzToolsRoofCalculatorRoute
   '/uz/tools/smart-calendar': typeof UzToolsSmartCalendarRoute
@@ -403,6 +417,7 @@ export interface FileRoutesByTo {
   '/ru/tools/image-resize': typeof RuToolsImageResizeRoute
   '/ru/tools/loan-calculator': typeof RuToolsLoanCalculatorRoute
   '/ru/tools/math-solver': typeof RuToolsMathSolverRoute
+  '/ru/tools/packaging-symbols': typeof RuToolsPackagingSymbolsRoute
   '/ru/tools/qr-generator': typeof RuToolsQrGeneratorRoute
   '/ru/tools/roof-calculator': typeof RuToolsRoofCalculatorRoute
   '/ru/tools/smart-calendar': typeof RuToolsSmartCalendarRoute
@@ -420,6 +435,7 @@ export interface FileRoutesByTo {
   '/uz/tools/image-resize': typeof UzToolsImageResizeRoute
   '/uz/tools/loan-calculator': typeof UzToolsLoanCalculatorRoute
   '/uz/tools/math-solver': typeof UzToolsMathSolverRoute
+  '/uz/tools/packaging-symbols': typeof UzToolsPackagingSymbolsRoute
   '/uz/tools/qr-generator': typeof UzToolsQrGeneratorRoute
   '/uz/tools/roof-calculator': typeof UzToolsRoofCalculatorRoute
   '/uz/tools/smart-calendar': typeof UzToolsSmartCalendarRoute
@@ -457,6 +473,7 @@ export interface FileRoutesById {
   '/ru_/tools/image-resize': typeof RuToolsImageResizeRoute
   '/ru_/tools/loan-calculator': typeof RuToolsLoanCalculatorRoute
   '/ru_/tools/math-solver': typeof RuToolsMathSolverRoute
+  '/ru_/tools/packaging-symbols': typeof RuToolsPackagingSymbolsRoute
   '/ru_/tools/qr-generator': typeof RuToolsQrGeneratorRoute
   '/ru_/tools/roof-calculator': typeof RuToolsRoofCalculatorRoute
   '/ru_/tools/smart-calendar': typeof RuToolsSmartCalendarRoute
@@ -474,6 +491,7 @@ export interface FileRoutesById {
   '/uz_/tools/image-resize': typeof UzToolsImageResizeRoute
   '/uz_/tools/loan-calculator': typeof UzToolsLoanCalculatorRoute
   '/uz_/tools/math-solver': typeof UzToolsMathSolverRoute
+  '/uz_/tools/packaging-symbols': typeof UzToolsPackagingSymbolsRoute
   '/uz_/tools/qr-generator': typeof UzToolsQrGeneratorRoute
   '/uz_/tools/roof-calculator': typeof UzToolsRoofCalculatorRoute
   '/uz_/tools/smart-calendar': typeof UzToolsSmartCalendarRoute
@@ -512,6 +530,7 @@ export interface FileRouteTypes {
     | '/ru/tools/image-resize'
     | '/ru/tools/loan-calculator'
     | '/ru/tools/math-solver'
+    | '/ru/tools/packaging-symbols'
     | '/ru/tools/qr-generator'
     | '/ru/tools/roof-calculator'
     | '/ru/tools/smart-calendar'
@@ -529,6 +548,7 @@ export interface FileRouteTypes {
     | '/uz/tools/image-resize'
     | '/uz/tools/loan-calculator'
     | '/uz/tools/math-solver'
+    | '/uz/tools/packaging-symbols'
     | '/uz/tools/qr-generator'
     | '/uz/tools/roof-calculator'
     | '/uz/tools/smart-calendar'
@@ -565,6 +585,7 @@ export interface FileRouteTypes {
     | '/ru/tools/image-resize'
     | '/ru/tools/loan-calculator'
     | '/ru/tools/math-solver'
+    | '/ru/tools/packaging-symbols'
     | '/ru/tools/qr-generator'
     | '/ru/tools/roof-calculator'
     | '/ru/tools/smart-calendar'
@@ -582,6 +603,7 @@ export interface FileRouteTypes {
     | '/uz/tools/image-resize'
     | '/uz/tools/loan-calculator'
     | '/uz/tools/math-solver'
+    | '/uz/tools/packaging-symbols'
     | '/uz/tools/qr-generator'
     | '/uz/tools/roof-calculator'
     | '/uz/tools/smart-calendar'
@@ -618,6 +640,7 @@ export interface FileRouteTypes {
     | '/ru_/tools/image-resize'
     | '/ru_/tools/loan-calculator'
     | '/ru_/tools/math-solver'
+    | '/ru_/tools/packaging-symbols'
     | '/ru_/tools/qr-generator'
     | '/ru_/tools/roof-calculator'
     | '/ru_/tools/smart-calendar'
@@ -635,6 +658,7 @@ export interface FileRouteTypes {
     | '/uz_/tools/image-resize'
     | '/uz_/tools/loan-calculator'
     | '/uz_/tools/math-solver'
+    | '/uz_/tools/packaging-symbols'
     | '/uz_/tools/qr-generator'
     | '/uz_/tools/roof-calculator'
     | '/uz_/tools/smart-calendar'
@@ -672,6 +696,7 @@ export interface RootRouteChildren {
   RuToolsImageResizeRoute: typeof RuToolsImageResizeRoute
   RuToolsLoanCalculatorRoute: typeof RuToolsLoanCalculatorRoute
   RuToolsMathSolverRoute: typeof RuToolsMathSolverRoute
+  RuToolsPackagingSymbolsRoute: typeof RuToolsPackagingSymbolsRoute
   RuToolsQrGeneratorRoute: typeof RuToolsQrGeneratorRoute
   RuToolsRoofCalculatorRoute: typeof RuToolsRoofCalculatorRoute
   RuToolsSmartCalendarRoute: typeof RuToolsSmartCalendarRoute
@@ -689,6 +714,7 @@ export interface RootRouteChildren {
   UzToolsImageResizeRoute: typeof UzToolsImageResizeRoute
   UzToolsLoanCalculatorRoute: typeof UzToolsLoanCalculatorRoute
   UzToolsMathSolverRoute: typeof UzToolsMathSolverRoute
+  UzToolsPackagingSymbolsRoute: typeof UzToolsPackagingSymbolsRoute
   UzToolsQrGeneratorRoute: typeof UzToolsQrGeneratorRoute
   UzToolsRoofCalculatorRoute: typeof UzToolsRoofCalculatorRoute
   UzToolsSmartCalendarRoute: typeof UzToolsSmartCalendarRoute
@@ -883,6 +909,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RuToolsMathSolverRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ru_/tools/packaging-symbols': {
+      id: '/ru_/tools/packaging-symbols'
+      path: '/ru/tools/packaging-symbols'
+      fullPath: '/ru/tools/packaging-symbols'
+      preLoaderRoute: typeof RuToolsPackagingSymbolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ru_/tools/qr-generator': {
       id: '/ru_/tools/qr-generator'
       path: '/ru/tools/qr-generator'
@@ -1002,6 +1035,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UzToolsMathSolverRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/uz_/tools/packaging-symbols': {
+      id: '/uz_/tools/packaging-symbols'
+      path: '/uz/tools/packaging-symbols'
+      fullPath: '/uz/tools/packaging-symbols'
+      preLoaderRoute: typeof UzToolsPackagingSymbolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/uz_/tools/qr-generator': {
       id: '/uz_/tools/qr-generator'
       path: '/uz/tools/qr-generator'
@@ -1088,6 +1128,7 @@ const rootRouteChildren: RootRouteChildren = {
   RuToolsImageResizeRoute: RuToolsImageResizeRoute,
   RuToolsLoanCalculatorRoute: RuToolsLoanCalculatorRoute,
   RuToolsMathSolverRoute: RuToolsMathSolverRoute,
+  RuToolsPackagingSymbolsRoute: RuToolsPackagingSymbolsRoute,
   RuToolsQrGeneratorRoute: RuToolsQrGeneratorRoute,
   RuToolsRoofCalculatorRoute: RuToolsRoofCalculatorRoute,
   RuToolsSmartCalendarRoute: RuToolsSmartCalendarRoute,
@@ -1105,6 +1146,7 @@ const rootRouteChildren: RootRouteChildren = {
   UzToolsImageResizeRoute: UzToolsImageResizeRoute,
   UzToolsLoanCalculatorRoute: UzToolsLoanCalculatorRoute,
   UzToolsMathSolverRoute: UzToolsMathSolverRoute,
+  UzToolsPackagingSymbolsRoute: UzToolsPackagingSymbolsRoute,
   UzToolsQrGeneratorRoute: UzToolsQrGeneratorRoute,
   UzToolsRoofCalculatorRoute: UzToolsRoofCalculatorRoute,
   UzToolsSmartCalendarRoute: UzToolsSmartCalendarRoute,
