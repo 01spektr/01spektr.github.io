@@ -6,7 +6,6 @@ import {
   Clock3,
   Download,
   Flame,
-  Image as ImageIcon,
   ListChecks,
   SlidersHorizontal,
 } from "lucide-react";
@@ -16,19 +15,10 @@ import { iconByName } from "@/lib/icons";
 import { type ToolDef } from "@/lib/tools/catalog";
 import { TOOL_CARD_FEATURES } from "@/lib/tools/card-features";
 import { toolAccent } from "@/lib/tools/visuals";
+import { ToolCardArtwork } from "./tool-card-artwork";
 import "./tool-promo-card.css";
 
 const featureIcons = [ListChecks, SlidersHorizontal, Download] as const;
-
-function ArtworkPlaceholder() {
-  return (
-    <span className="tool-promo-card__placeholder">
-      <span className="tool-promo-card__placeholder-icon"><ImageIcon /></span>
-      <span className="tool-promo-card__placeholder-line" />
-      <span className="tool-promo-card__placeholder-line is-short" />
-    </span>
-  );
-}
 
 export function ToolPromoCard({ tool }: { tool: ToolDef }) {
   const { locale, t } = useI18n();
@@ -49,7 +39,11 @@ export function ToolPromoCard({ tool }: { tool: ToolDef }) {
       className="tool-promo-card"
       aria-label={`${tool.name[locale]} — ${tool.available ? t("tools.openTool") : t("tools.soon")}`}
     >
-      <div className="tool-promo-card__visual" aria-hidden="true">
+      <div
+        className="tool-promo-card__visual"
+        style={{ "--tool-card-accent": accent } as CSSProperties}
+        aria-hidden="true"
+      >
         <span className="tool-promo-card__icon" style={{ "--tool-card-accent": accent } as CSSProperties}>
           <Icon />
         </span>
@@ -57,7 +51,7 @@ export function ToolPromoCard({ tool }: { tool: ToolDef }) {
           <StatusIcon />
           {statusLabel}
         </span>
-        <ArtworkPlaceholder />
+        <ToolCardArtwork tool={tool} />
       </div>
 
       <h3>{tool.name[locale]}</h3>

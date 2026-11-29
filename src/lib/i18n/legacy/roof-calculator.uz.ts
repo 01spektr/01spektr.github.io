@@ -41,6 +41,13 @@ export const ROOF_CALCULATOR_UZ: Record<string, string> = {
   Материал: "Material",
   Металлочерепица: "Metall cherepitsa",
   Профнастил: "Profnastil",
+  "Гибкая черепица": "Moslashuvchan cherepitsa",
+  "Кликфальц": "Fals tom (Klikfals)",
+  "Ондулин / Еврошифер": "Ondulin / Shifer",
+  "Натуральная черепица": "Tabiiy cherepitsa",
+  уп: "qadoq",
+  "уп.": "qadoq",
+  панель: "panel",
   "Рабочая ширина листа": "Listning ishchi kengligi",
   "Длина листа": "List uzunligi",
   "Нахлёст и запас": "Ustma-ust tushish va zaxira",
@@ -141,4 +148,15 @@ export const ROOF_CALCULATOR_UZ: Record<string, string> = {
     "Kontur kiritilgan o‘lchamlar bo‘yicha chiziladi. Bu geometrik sxema, yuk ko‘tarish qobiliyati hisobi emas.",
   "Каждая полоса покрывается целыми листами по её максимальной длине. Обрезки между скатами не используются повторно. Для вальм итог консервативный, без оптимизации раскроя.":
     "Har bir qator maksimal uzunligi bo‘yicha butun listlar bilan qoplanadi. Qoldiqlar nishablar orasida qayta ishlatilmaydi. Valmali tom natijasi kesishni optimallashtirmasdan konservativ hisoblanadi.",
+  "Конёк и доборные планки, 2 м": "Tom qirrasi va qo‘shimcha plankalar, 2 m",
+  "Пиломатериал (стропила, обрешётка)": "Yog‘och materiallari (stropila, panjara)",
+  "Гидроизоляционная мембрана (рулон 75 м²)": "Gidroizolyatsiya membranasi (75 m² rulon)",
+  "Водосточная система (жёлоб)": "Suv oqimi tizimi (tarnov)",
+  "рул.": "rulon",
+  "м³": "m³",
+  "м": "m",
+  "Геометрия, пирог кровли и ориентировочный заказ материалов.":
+    "Geometriya, tom qatlamlari va taxminiy materiallar ro‘yxati.",
+  "В расчёте учтены покрытие, доборы, стропила, обрешётка, мембрана и водосток. Без утепления, доставки и монтажных работ.":
+    "Hisob-kitob qoplama, plankalar, stropila, panjara, membrana va suv oqimini o‘z ichiga oladi. Issiqlik izolyatsiyasi, yetkazish va montaj ishlari kirmaydi.",
 };

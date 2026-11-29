@@ -1,4 +1,5 @@
-import type { RoofInput } from "./model.ts";
+import { MATERIALS, type RoofInput } from "./model.ts";
+
 export function validate(i: RoofInput) {
   const errors: Partial<Record<keyof RoofInput, string>> = {};
   function range(key: keyof RoofInput, min: number, max: number) {
@@ -30,12 +31,21 @@ export function validate(i: RoofInput) {
     if (angle < 5 || angle > 75)
       errors.height = "Получается угол вне диапазона 5–75°. Измените высоту или ширину.";
   }
-  range("sheetWidth", 0.3, 2);
-  range("sheetLength", 0.5, 12);
+  if (!(i.material in MATERIALS)) errors.material = "Unknown material";
+  range("sheetWidth", 0.2, 2);
+  range("sheetLength", 0.25, 12);
   range("overlap", 0, 0.5);
   range("waste", 0, 40);
   range("screws", 1, 20);
   if (i.overlap >= i.sheetLength) errors.overlap = "Нахлёст должен быть меньше длины листа";
-  for (const key of ["sheetPrice", "ridgePrice", "screwPrice"] as const) range(key, 0, 100000000);
+  for (const key of [
+    "sheetPrice",
+    "ridgePrice",
+    "screwPrice",
+    "lumberPrice",
+    "membranePrice",
+    "gutterPrice",
+  ] as const)
+    range(key, 0, 100000000);
   return errors;
 }

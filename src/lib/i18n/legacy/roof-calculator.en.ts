@@ -40,6 +40,13 @@ export const ROOF_CALCULATOR_EN: Record<string, string> = {
   Материал: "Material",
   Металлочерепица: "Metal tile",
   Профнастил: "Profiled sheet",
+  "Гибкая черепица": "Asphalt shingles",
+  "Кликфальц": "Standing seam",
+  "Ондулин / Еврошифер": "Ondulin / Corrugated",
+  "Натуральная черепица": "Clay / Concrete tile",
+  уп: "packs",
+  "уп.": "packs",
+  панель: "panel",
   "Рабочая ширина листа": "Usable sheet width",
   "Длина листа": "Sheet length",
   "Нахлёст и запас": "Overlap and allowance",
@@ -150,4 +157,15 @@ export const ROOF_CALCULATOR_EN: Record<string, string> = {
     "The outline uses the entered dimensions. It is a geometry drawing, not a structural capacity calculation.",
   "Каждая полоса покрывается целыми листами по её максимальной длине. Обрезки между скатами не используются повторно. Для вальм итог консервативный, без оптимизации раскроя.":
     "Each strip uses whole sheets based on its maximum length. Offcuts are not reused between slopes. The hip-roof result is conservative and does not optimize the cutting layout.",
+  "Конёк и доборные планки, 2 м": "Ridge & flashing trims, 2 m",
+  "Пиломатериал (стропила, обрешётка)": "Framing lumber (rafters & battens)",
+  "Гидроизоляционная мембрана (рулон 75 м²)": "Waterproof membrane (75 m² roll)",
+  "Водосточная система (жёлоб)": "Gutter system (channel)",
+  "рул.": "rolls",
+  "м³": "m³",
+  "м": "m",
+  "Геометрия, пирог кровли и ориентировочный заказ материалов.":
+    "Geometry, roof assembly & preliminary material takeoff.",
+  "В расчёте учтены покрытие, доборы, стропила, обрешётка, мембрана и водосток. Без утепления, доставки и монтажных работ.":
+    "Includes roofing cover, flashings, rafters, battens, membrane and gutters. Excludes insulation, delivery and installation labor.",
 };

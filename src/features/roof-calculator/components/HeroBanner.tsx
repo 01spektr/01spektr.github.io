@@ -30,11 +30,11 @@ export const RoofHeroBanner: React.FC<HeroBannerProps> = ({
       share: "Поделиться",
       reset: "Сбросить",
       badge1Title: "4 типа крыши",
-      badge1Desc: "Двускатная, вальма, мансарда",
-      badge2Title: "Раскрой листов",
-      badge2Desc: "С учётом нахлёста и запаса",
-      badge3Title: "2D и 3D схема",
-      badge3Desc: "Интерактивный чертёж",
+      badge1Desc: "6 кровельных покрытий",
+      badge2Title: "3D + Стропила",
+      badge2Desc: "Интерактивный раскрой",
+      badge3Title: "Пирог и PDF",
+      badge3Desc: "Добор, смета и экспорт",
     },
     uz: {
       home: "Bosh sahifa",
@@ -45,26 +45,26 @@ export const RoofHeroBanner: React.FC<HeroBannerProps> = ({
       share: "Ulashish",
       reset: "Qayta o‘rnatish",
       badge1Title: "4 xil tom turi",
-      badge1Desc: "Ikki nishabli, valmali, mansard",
-      badge2Title: "Listlar soni",
-      badge2Desc: "Ustma-ust tushish va zaxira",
-      badge3Title: "2D va 3D chizma",
-      badge3Desc: "Interaktiv vizualizatsiya",
+      badge1Desc: "6 turdagi qoplamalar",
+      badge2Title: "3D + Stropila",
+      badge2Desc: "Interaktiv kesim xaritasi",
+      badge3Title: "Smeta va PDF",
+      badge3Desc: "To‘liq spetsifikatsiya",
     },
     en: {
       home: "Home",
       category: "Construction & Measurement",
       title: "Roof Calculator",
-      subtitle: "Accurate online roof pitch, surface area, metal sheet count, and cost estimation",
+      subtitle: "Interactive 3D roof pitch, area, framing lumber, cut layout, and PDF estimator",
       saved: "Bookmark",
       share: "Share",
       reset: "Reset",
       badge1Title: "4 Roof Types",
-      badge1Desc: "Gable, hip, shed, mansard",
-      badge2Title: "Sheet Estimator",
-      badge2Desc: "With overlaps & waste allowance",
-      badge3Title: "2D & 3D Model",
-      badge3Desc: "Interactive live preview",
+      badge1Desc: "6 roofing materials",
+      badge2Title: "3D + Framing",
+      badge2Desc: "Live rafters & cut layout",
+      badge3Title: "BOM & PDF",
+      badge3Desc: "Lumber, trims & export",
     },
   }[locale] ?? {
     home: "Home",
@@ -162,15 +162,10 @@ export const RoofHeroBanner: React.FC<HeroBannerProps> = ({
               <House className="w-6 h-6 stroke-[2.2]" />
             </div>
 
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
-                  {t.title}
-                </h1>
-                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400">
-                  {t.category}
-                </span>
-              </div>
+            <div className="min-w-0">
+              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight sm:whitespace-nowrap">
+                {t.title}
+              </h1>
               <p className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 mt-1 max-w-xl leading-relaxed">
                 {t.subtitle}
               </p>

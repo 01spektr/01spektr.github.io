@@ -6,19 +6,19 @@ const SITE_URL = "https://toolboxi.uz";
 
 const metadata: Record<Locale, { title: string; description: string }> = {
   ru: {
-    title: "Калькулятор кровли онлайн — расчёт площади крыши и металлочерепицы — Toolboxi.uz",
+    title: "3D Калькулятор крыши онлайн — площадь, стропила, раскрой и смета (PDF) — Toolboxi.uz",
     description:
-      "Бесплатный калькулятор крыши: точный онлайн расчёт площади кровли, угла наклона, количества листов металлочерепицы, профнастила и доборных элементов.",
+      "Бесплатный 3D-калькулятор кровли: точный расчёт площади, угла наклона, металлочерепицы, профнастила, гибкой черепицы, стропил, обрешётки, плёнки, водостока и карты раскроя с экспортом в PDF.",
   },
   uz: {
-    title: "Tom yopish kalkulyatori onlayn — tom maydoni va tunuka hisobi — Toolboxi.uz",
+    title: "3D Tom yopish kalkulyatori — maydon, stropila, listlar xaritasi va smeta (PDF) — Toolboxi.uz",
     description:
-      "Bepul onlayn tom kalkulyatori: tomning maydoni, qiyaligi, profnastil va metall cherepitsa varaqlar sonini aniq hisoblash. Qurilish xarajatlari hisobi.",
+      "Bepul 3D onlayn tom kalkulyatori: tom maydoni, qiyaligi, metall cherepitsa, profnastil, yumshoq tom, stropila, panjara, plyonka va suv oqimi hisobi hamda PDF eksport.",
   },
   en: {
-    title: "Roof Calculator Online — Roof Pitch, Area & Material Estimator — Toolboxi.uz",
+    title: "3D Roof Calculator Online — Pitch, Area, Framing, Cut Layout & PDF — Toolboxi.uz",
     description:
-      "Free online roofing calculator: estimate roof area, pitch angle, metal sheet counts, shingles, and materials needed for gable, shed, and hip roofs.",
+      "Free interactive 3D roof calculator: estimate roof pitch, area, metal tile, standing seam, shingles, rafters, battens, membrane, cut layout blueprint, and branded PDF report.",
   },
 };
 

@@ -999,9 +999,9 @@ export const TOOLS: ToolDef[] = [
     category: "construction",
     name: { ru: "Калькулятор кровли", en: "Roof calculator", uz: "Tom kalkulyatori" },
     description: {
-      ru: "Четыре типа крыши, материалы и предварительная смета.",
-      en: "Four roof types, materials and a preliminary estimate.",
-      uz: "To‘rt xil tom turi, materiallar va dastlabki smeta.",
+      ru: "3D-конструктор крыши: площадь, стропила, обрешётка, 6 покрытий, карта раскроя, смета и PDF.",
+      en: "3D roof configurator: pitch, area, rafters, battens, 6 materials, cut layout, and PDF estimate.",
+      uz: "3D tom konstruktori: maydon, stropila, panjara, 6 xil qoplama, listlar xaritasi va PDF smeta.",
     },
     keywords: [
       "кровля",
@@ -1034,8 +1034,14 @@ export const TOOLS: ToolDef[] = [
       "roof pitch calculator",
       "roofing estimator",
       "roof area calculator",
+      "3d roof calculator",
+      "обрешётка",
+      "гибкая черепица",
+      "кликфальц",
+      "раскрой крыши",
     ],
     icon: "House",
+    featured: true,
     available: true,
     releasedAt: "2026-09-17",
   },
@@ -1082,7 +1088,9 @@ export function getToolBySlug(slug: string): ToolDef | undefined {
 }
 
 export function toolsByCategory(id: CategoryId): ToolDef[] {
-  return TOOLS.filter((t) => t.category === id);
+  return TOOLS.filter((t) => t.category === id).sort(
+    (a, b) => Number(b.available) - Number(a.available),
+  );
 }
 
 export function searchTools(query: string): ToolDef[] {

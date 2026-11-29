@@ -5,6 +5,21 @@ type ToolCardFeatureSet = [Localized, Localized, Localized];
 const feature = (ru: string, en: string, uz: string): Localized => ({ ru, en, uz });
 
 export const TOOL_CARD_FEATURES: Record<string, ToolCardFeatureSet> = {
+  "packaging-symbols": [
+    feature("178 знаков в векторе", "178 vector symbols", "178 ta vektor belgi"),
+    feature("ГОСТ, ISO 780, 01–98", "ISO 780, 01–98, GHS", "ISO 780, 01–98, GHS"),
+    feature("SVG, PDF и PNG", "SVG, PDF & PNG", "SVG, PDF va PNG"),
+  ],
+  "truck-fuel-calculator": [
+    feature("Тоннаж и рельеф", "Cargo & elevation", "Yuk va relef hisobi"),
+    feature("Расход на 100 км", "L/100km telemetry", "100 km ga sarf"),
+    feature("Стоимость рейса", "Trip cost report", "Reys xarajati"),
+  ],
+  "math-solver": [
+    feature("Пошаговое решение", "Step-by-step steps", "Bosqichma-bosqich yechim"),
+    feature("Уравнения и графики", "Equations & graphs", "Tenglamalar va grafik"),
+    feature("Алгебра и матрицы", "Algebra & matrices", "Algebra va matritsa"),
+  ],
   "qr-generator": [
     feature("Ссылки, Wi-Fi и контакты", "Links, Wi-Fi & contacts", "Havola, Wi-Fi va kontaktlar"),
     feature("Цвета и логотип", "Colors & logo", "Ranglar va logotip"),
@@ -54,6 +69,11 @@ export const TOOL_CARD_FEATURES: Record<string, ToolCardFeatureSet> = {
     feature("Начисление НДС", "Add VAT", "QQS qo‘shish"),
     feature("Выделение НДС", "Extract VAT", "QQSni ajratish"),
     feature("Своя ставка", "Custom rate", "Maxsus stavka"),
+  ],
+  "loan-calculator": [
+    feature("Расчёт платежей", "Payment calculation", "To‘lovlar hisobi"),
+    feature("График выплат", "Payment schedule", "To‘lov jadvali"),
+    feature("APR и переплата", "APR & overpayment", "APR va ortiqcha to‘lov"),
   ],
   "currency-rates": [
     feature("Официальные курсы ЦБ", "Official CBU rates", "MB rasmiy kurslari"),
@@ -126,9 +146,9 @@ export const TOOL_CARD_FEATURES: Record<string, ToolCardFeatureSet> = {
     feature("Копия и экспорт", "Copy & export", "Nusxa va eksport"),
   ],
   "roof-calculator": [
-    feature("Четыре типа крыши", "Four roof types", "To‘rt xil tom turi"),
-    feature("Расчёт материалов", "Material calculation", "Materiallar hisobi"),
-    feature("Предварительная смета", "Cost estimate", "Dastlabki smeta"),
+    feature("3D-стропила и пирог", "3D rafters & layers", "3D stropila va qatlam"),
+    feature("6 покрытий и раскрой", "6 materials & layout", "6 qoplama va kesim"),
+    feature("Смета и экспорт PDF", "Estimate & PDF export", "Smeta va PDF eksport"),
   ],
   "area-calculator": [
     feature("Комнаты и стены", "Rooms & walls", "Xonalar va devorlar"),

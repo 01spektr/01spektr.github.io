@@ -3,18 +3,18 @@
   --loan-card-muted: #64718c;
   --loan-card-blue: #086dff;
   display: flex;
-  min-height: 30.3125rem;
+  min-height: 29.5rem;
   min-width: 0;
   width: 100%;
   flex-direction: column;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--border) 84%, #b7d7ff);
-  border-radius: 1.75rem;
+  border-radius: 1.5rem;
   background: #fff;
-  padding: 0.75rem 1rem 1rem;
+  padding: 0.75rem 0.9rem 0.95rem;
   color: var(--loan-card-ink);
-  box-shadow: 0 16px 38px rgb(28 89 170 / 10%);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  box-shadow: 0 12px 30px rgb(28 89 170 / 8%);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 200ms ease;
 }
 
 .tool-promo-card:hover {
@@ -31,15 +31,19 @@
 .tool-promo-card__visual {
   position: relative;
   display: grid;
-  height: 14.5rem;
+  height: 14rem;
   flex: none;
   place-items: center;
   overflow: hidden;
-  margin: -0.25rem -0.5rem 0;
-  border-radius: 1.35rem;
+  margin: 0 0 0.35rem;
+  border-radius: 0.95rem;
   background:
-    radial-gradient(circle at 50% 42%, rgb(203 226 255 / 72%), transparent 58%),
-    linear-gradient(180deg, #f8fbff, #fff 90%);
+    radial-gradient(
+      circle at 50% 44%,
+      color-mix(in srgb, var(--tool-card-accent, #2563eb) 16%, transparent),
+      transparent 64%
+    ),
+    linear-gradient(180deg, #f6f9ff, #ffffff 92%);
 }
 
 .tool-promo-card__visual img {
@@ -154,8 +158,12 @@
 }
 
 .tool-promo-card > p {
-  min-height: 5.25rem;
+  display: -webkit-box;
+  min-height: 3.6rem;
   margin: 0.45rem 0 0;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
   color: var(--loan-card-muted);
   font-size: 0.8rem;
   line-height: 1.5;
@@ -237,8 +245,13 @@
 
 .dark .tool-promo-card__visual {
   background:
-    radial-gradient(circle at 50% 42%, rgb(37 99 235 / 23%), transparent 58%),
+    radial-gradient(
+      circle at 50% 44%,
+      color-mix(in srgb, var(--tool-card-accent, #2563eb) 26%, transparent),
+      transparent 62%
+    ),
     linear-gradient(180deg, #142747, #101d33 92%);
+  border: none;
 }
 
 .dark .tool-promo-card__badge {
