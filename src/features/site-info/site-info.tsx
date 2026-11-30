@@ -22,10 +22,13 @@ import { useI18n } from "@/lib/i18n";
 import { localeHomePath, localizedInfoPath } from "@/lib/i18n/config";
 import { getToolBySlug } from "@/lib/tools/catalog";
 import { seoHead } from "@/lib/seo";
+import {
+  CONTACT_EMAIL,
+  buildMailtoHref,
+  sendFeedbackEmail,
+  type FeedbackEmailPayload,
+} from "@/lib/contact/send-feedback";
 import "./site-info.css";
-
-const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL || "azatspektr88@gmail.com";
-const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || "";
 
 type RequestType = "new-tool" | "improvement" | "bug" | "custom" | "other";
 
@@ -189,7 +192,8 @@ export function ContactPage() {
   const { locale, t } = useI18n();
   const [requestType, setRequestType] = useState<RequestType>("new-tool");
   const [toolSlug, setToolSlug] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error" | "email">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [lastPayload, setLastPayload] = useState<FeedbackEmailPayload | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -205,46 +209,28 @@ export function ContactPage() {
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
     const data = new FormData(form);
-    const payload = {
+    const payload: FeedbackEmailPayload = {
       name: String(data.get("name") || ""),
-      email: String(data.get("email") || ""),
-      type: requestType,
-      typeLabel: t(`contact.type.${requestType}`),
-      tool: tool?.name[locale] || toolSlug,
+      contact: String(data.get("email") || ""),
+      topicLabel: t(`contact.type.${requestType}`),
+      tool: tool?.name[locale] || toolSlug || undefined,
       message: String(data.get("message") || ""),
       locale,
       page: window.location.href,
+      honeypot: String(data.get("_honey") || ""),
     };
 
+    setLastPayload(payload);
     setStatus("sending");
-    if (CONTACT_ENDPOINT) {
-      try {
-        const response = await fetch(CONTACT_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        if (!response.ok) throw new Error(`Contact endpoint returned ${response.status}`);
-        form.reset();
-        setRequestType("new-tool");
-        setStatus("success");
-      } catch {
-        setStatus("error");
-      }
-      return;
+    try {
+      const res = await sendFeedbackEmail(payload);
+      if (!res.ok) throw new Error(res.error || "Send failed");
+      form.reset();
+      setRequestType("new-tool");
+      setStatus("success");
+    } catch {
+      setStatus("error");
     }
-
-    const subject = `[Toolboxi.uz] ${payload.typeLabel}${payload.tool ? ` — ${payload.tool}` : ""}`;
-    const body = [
-      `${t("contact.name")}: ${payload.name}`,
-      `${t("contact.email")}: ${payload.email}`,
-      `${t("contact.topic")}: ${payload.typeLabel}`,
-      payload.tool ? `${t("contact.tool")}: ${payload.tool}` : "",
-      "",
-      payload.message,
-    ].filter(Boolean).join("\n");
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus("email");
   }
 
   return (
@@ -272,11 +258,28 @@ export function ContactPage() {
           </ul>
           <div className="contact-note">
             <ShieldCheck />
-            <div><b>{t("contact.privacyTitle")}</b><p>{t("contact.privacyText")}</p></div>
+            <div>
+              <b>{t("contact.privacyTitle")}</b>
+              <p>{t("contact.privacyText")}</p>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="inline-block mt-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                {CONTACT_EMAIL}
+              </a>
+            </div>
           </div>
         </aside>
 
         <form className="contact-form" onSubmit={submit}>
+          <input
+            type="text"
+            name="_honey"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
           <div className="contact-form-heading">
             <div className="about-work-icon"><Mail /></div>
             <div><h2>{t("contact.formTitle")}</h2><p>{t("contact.formText")}</p></div>
@@ -315,8 +318,17 @@ export function ContactPage() {
             <div className={`contact-status ${status}`} role="status">
               {status === "sending" && t("contact.sending")}
               {status === "success" && t("contact.success")}
-              {status === "error" && t("contact.error")}
-              {status === "email" && t("contact.emailOpened")}
+              {status === "error" && (
+                <span>
+                  {t("contact.error")}{" "}
+                  <a
+                    href={lastPayload ? buildMailtoHref(lastPayload) : `mailto:${CONTACT_EMAIL}`}
+                    className="underline font-semibold"
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
+                </span>
+              )}
             </div>
           )}
 

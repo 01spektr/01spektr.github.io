@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Send, MessageSquare, CheckCircle2 } from 'lucide-react';
+import { CONTACT_EMAIL, buildMailtoHref, sendFeedbackEmail } from '@/lib/contact/send-feedback';
 import { useLanguage } from '../context/LanguageContext';
 
 interface FeedbackModalProps {
@@ -15,6 +16,9 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
   const [topic, setTopic] = useState<'improvement' | 'new_solver' | 'bug' | 'other'>('improvement');
   const [message, setMessage] = useState('');
   const [contact, setContact] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const t = {
@@ -85,17 +89,44 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!message.trim()) return;
+  const topicLabel =
+    topic === 'improvement'
+      ? t.t1
+      : topic === 'new_solver'
+        ? t.t2
+        : topic === 'bug'
+          ? t.t3
+          : t.t4;
 
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setMessage('');
-      setContact('');
-      onClose();
-    }, 2000);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!message.trim() || sending) return;
+
+    setSending(true);
+    setSendError(false);
+    try {
+      const res = await sendFeedbackEmail({
+        contact,
+        topicLabel,
+        tool: 'Math Solver',
+        message,
+        locale: lang,
+        page: typeof window !== 'undefined' ? window.location.href : undefined,
+        honeypot,
+      });
+      if (!res.ok) throw new Error(res.error);
+      setSubmitted(true);
+      setTimeout(() => {
+        setSubmitted(false);
+        setMessage('');
+        setContact('');
+        onClose();
+      }, 2200);
+    } catch {
+      setSendError(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -142,6 +173,15 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="p-5 flex flex-col gap-4">
+            <input
+              type="text"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 {t.topicLabel}
@@ -196,6 +236,22 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
               />
             </div>
 
+            {sendError && (
+              <p className="text-xs text-red-600 dark:text-red-400">
+                {lang === 'ru'
+                  ? 'Не удалось отправить сообщение. '
+                  : lang === 'uz'
+                    ? 'Xabar yuborilmadi. '
+                    : 'Could not send message. '}
+                <a
+                  href={buildMailtoHref({ contact, topicLabel, tool: 'Math Solver', message })}
+                  className="underline font-semibold"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
+            )}
+
             <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               <button
                 type="button"
@@ -206,10 +262,11 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
               </button>
               <button
                 type="submit"
-                className="flex items-center gap-1.5 px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition-colors cursor-pointer"
+                disabled={sending}
+                className="flex items-center gap-1.5 px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-60 rounded-xl shadow-xs transition-colors cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>{t.send}</span>
+                <span>{sending ? '...' : t.send}</span>
               </button>
             </div>
           </form>
