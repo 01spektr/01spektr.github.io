@@ -5,6 +5,11 @@ type ToolCardFeatureSet = [Localized, Localized, Localized];
 const feature = (ru: string, en: string, uz: string): Localized => ({ ru, en, uz });
 
 export const TOOL_CARD_FEATURES: Record<string, ToolCardFeatureSet> = {
+  "font-previewer": [
+    feature("1 961 шрифт Google Fonts", "1,961 Google Fonts", "1 961 Google Fonts shrifti"),
+    feature("Кириллица, Oʻ/Gʻ и стили", "Cyrillic, Latin & styles", "Kirill, Lotin va uslublar"),
+    feature("Сравнение, PNG и ZIP", "Compare, PNG & ZIP", "Solishtirish, PNG va ZIP"),
+  ],
   "packaging-symbols": [
     feature("178 знаков в векторе", "178 vector symbols", "178 ta vektor belgi"),
     feature("ГОСТ, ISO 780, 01–98", "ISO 780, 01–98, GHS", "ISO 780, 01–98, GHS"),

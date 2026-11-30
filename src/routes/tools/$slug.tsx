@@ -26,6 +26,7 @@ import { uuidGeneratorHead } from "@/features/uuid-generator/seo";
 import { truckFuelCalculatorHead } from "@/features/truck-fuel-calculator/seo";
 import { mathSolverHead } from "@/features/math-solver/seo";
 import { packagingSymbolsHead } from "@/features/packaging-symbols/seo";
+import { fontPreviewerHead } from "@/features/font-previewer/seo";
 
 type LazyModule<T extends ComponentType> = { default: T };
 
@@ -104,6 +105,11 @@ const PackagingSymbolsPage = lazyWithDeployRecovery(() =>
     default: m.PackagingSymbolsTool,
   })),
 );
+const FontPreviewerPage = lazyWithDeployRecovery(() =>
+  import("@/features/font-previewer").then((m) => ({
+    default: m.FontPreviewerPage,
+  })),
+);
 
 export const Route = createFileRoute("/tools/$slug")({
   component: ToolDispatcher,
@@ -125,6 +131,7 @@ export const Route = createFileRoute("/tools/$slug")({
     if (params.slug === "truck-fuel-calculator") return truckFuelCalculatorHead("en");
     if (params.slug === "math-solver") return mathSolverHead("en");
     if (params.slug === "packaging-symbols") return packagingSymbolsHead("en");
+    if (params.slug === "font-previewer") return fontPreviewerHead("en");
     const tool = getToolBySlug(params.slug);
     const customDescriptions: Record<string, string> = {
       "truck-fuel-calculator":
@@ -292,6 +299,13 @@ function ToolDispatcher() {
     return (
       <Suspense fallback={<QrPending />}>
         <PackagingSymbolsPage />
+      </Suspense>
+    );
+  }
+  if (slug === "font-previewer") {
+    return (
+      <Suspense fallback={<QrPending />}>
+        <FontPreviewerPage />
       </Suspense>
     );
   }

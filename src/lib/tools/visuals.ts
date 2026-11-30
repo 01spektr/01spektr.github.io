@@ -26,6 +26,7 @@ export const TOOL_ACCENTS: Record<string, string> = {
   "area-calculator": "#2d88f4",
   "scale-converter": "#546fe8",
   "packaging-symbols": "#2563eb",
+  "font-previewer": "#2563eb",
 };
 
 export function toolAccent(slug: string, fallback = "#2869ee") {

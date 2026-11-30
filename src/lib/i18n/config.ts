@@ -38,6 +38,7 @@ const LOCALIZED_TOOL_SLUGS = new Set([
   "truck-fuel-calculator",
   "math-solver",
   "packaging-symbols",
+  "font-previewer",
 ]);
 const LOCALIZED_INFO_PAGES = new Set(["about", "contact"]);
 

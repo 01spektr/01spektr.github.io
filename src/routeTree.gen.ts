@@ -32,6 +32,7 @@ import { Route as RuToolsCmykConvertRouteImport } from './routes/ru_.tools.cmyk-
 import { Route as RuToolsColorPaletteRouteImport } from './routes/ru_.tools.color-palette'
 import { Route as RuToolsCurrencyRatesRouteImport } from './routes/ru_.tools.currency-rates'
 import { Route as RuToolsCustomsCalculatorRouteImport } from './routes/ru_.tools.customs-calculator'
+import { Route as RuToolsFontPreviewerRouteImport } from './routes/ru_.tools.font-previewer'
 import { Route as RuToolsImageResizeRouteImport } from './routes/ru_.tools.image-resize'
 import { Route as RuToolsLoanCalculatorRouteImport } from './routes/ru_.tools.loan-calculator'
 import { Route as RuToolsMathSolverRouteImport } from './routes/ru_.tools.math-solver'
@@ -50,6 +51,7 @@ import { Route as UzToolsCmykConvertRouteImport } from './routes/uz_.tools.cmyk-
 import { Route as UzToolsColorPaletteRouteImport } from './routes/uz_.tools.color-palette'
 import { Route as UzToolsCurrencyRatesRouteImport } from './routes/uz_.tools.currency-rates'
 import { Route as UzToolsCustomsCalculatorRouteImport } from './routes/uz_.tools.customs-calculator'
+import { Route as UzToolsFontPreviewerRouteImport } from './routes/uz_.tools.font-previewer'
 import { Route as UzToolsImageResizeRouteImport } from './routes/uz_.tools.image-resize'
 import { Route as UzToolsLoanCalculatorRouteImport } from './routes/uz_.tools.loan-calculator'
 import { Route as UzToolsMathSolverRouteImport } from './routes/uz_.tools.math-solver'
@@ -179,6 +181,11 @@ const RuToolsCustomsCalculatorRoute =
     path: '/ru/tools/customs-calculator',
     getParentRoute: () => rootRouteImport,
   } as any)
+const RuToolsFontPreviewerRoute = RuToolsFontPreviewerRouteImport.update({
+  id: '/ru_/tools/font-previewer',
+  path: '/ru/tools/font-previewer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RuToolsImageResizeRoute = RuToolsImageResizeRouteImport.update({
   id: '/ru_/tools/image-resize',
   path: '/ru/tools/image-resize',
@@ -272,6 +279,11 @@ const UzToolsCustomsCalculatorRoute =
     path: '/uz/tools/customs-calculator',
     getParentRoute: () => rootRouteImport,
   } as any)
+const UzToolsFontPreviewerRoute = UzToolsFontPreviewerRouteImport.update({
+  id: '/uz_/tools/font-previewer',
+  path: '/uz/tools/font-previewer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UzToolsImageResizeRoute = UzToolsImageResizeRouteImport.update({
   id: '/uz_/tools/image-resize',
   path: '/uz/tools/image-resize',
@@ -359,6 +371,7 @@ export interface FileRoutesByFullPath {
   '/ru/tools/color-palette': typeof RuToolsColorPaletteRoute
   '/ru/tools/currency-rates': typeof RuToolsCurrencyRatesRoute
   '/ru/tools/customs-calculator': typeof RuToolsCustomsCalculatorRoute
+  '/ru/tools/font-previewer': typeof RuToolsFontPreviewerRoute
   '/ru/tools/image-resize': typeof RuToolsImageResizeRoute
   '/ru/tools/loan-calculator': typeof RuToolsLoanCalculatorRoute
   '/ru/tools/math-solver': typeof RuToolsMathSolverRoute
@@ -377,6 +390,7 @@ export interface FileRoutesByFullPath {
   '/uz/tools/color-palette': typeof UzToolsColorPaletteRoute
   '/uz/tools/currency-rates': typeof UzToolsCurrencyRatesRoute
   '/uz/tools/customs-calculator': typeof UzToolsCustomsCalculatorRoute
+  '/uz/tools/font-previewer': typeof UzToolsFontPreviewerRoute
   '/uz/tools/image-resize': typeof UzToolsImageResizeRoute
   '/uz/tools/loan-calculator': typeof UzToolsLoanCalculatorRoute
   '/uz/tools/math-solver': typeof UzToolsMathSolverRoute
@@ -414,6 +428,7 @@ export interface FileRoutesByTo {
   '/ru/tools/color-palette': typeof RuToolsColorPaletteRoute
   '/ru/tools/currency-rates': typeof RuToolsCurrencyRatesRoute
   '/ru/tools/customs-calculator': typeof RuToolsCustomsCalculatorRoute
+  '/ru/tools/font-previewer': typeof RuToolsFontPreviewerRoute
   '/ru/tools/image-resize': typeof RuToolsImageResizeRoute
   '/ru/tools/loan-calculator': typeof RuToolsLoanCalculatorRoute
   '/ru/tools/math-solver': typeof RuToolsMathSolverRoute
@@ -432,6 +447,7 @@ export interface FileRoutesByTo {
   '/uz/tools/color-palette': typeof UzToolsColorPaletteRoute
   '/uz/tools/currency-rates': typeof UzToolsCurrencyRatesRoute
   '/uz/tools/customs-calculator': typeof UzToolsCustomsCalculatorRoute
+  '/uz/tools/font-previewer': typeof UzToolsFontPreviewerRoute
   '/uz/tools/image-resize': typeof UzToolsImageResizeRoute
   '/uz/tools/loan-calculator': typeof UzToolsLoanCalculatorRoute
   '/uz/tools/math-solver': typeof UzToolsMathSolverRoute
@@ -470,6 +486,7 @@ export interface FileRoutesById {
   '/ru_/tools/color-palette': typeof RuToolsColorPaletteRoute
   '/ru_/tools/currency-rates': typeof RuToolsCurrencyRatesRoute
   '/ru_/tools/customs-calculator': typeof RuToolsCustomsCalculatorRoute
+  '/ru_/tools/font-previewer': typeof RuToolsFontPreviewerRoute
   '/ru_/tools/image-resize': typeof RuToolsImageResizeRoute
   '/ru_/tools/loan-calculator': typeof RuToolsLoanCalculatorRoute
   '/ru_/tools/math-solver': typeof RuToolsMathSolverRoute
@@ -488,6 +505,7 @@ export interface FileRoutesById {
   '/uz_/tools/color-palette': typeof UzToolsColorPaletteRoute
   '/uz_/tools/currency-rates': typeof UzToolsCurrencyRatesRoute
   '/uz_/tools/customs-calculator': typeof UzToolsCustomsCalculatorRoute
+  '/uz_/tools/font-previewer': typeof UzToolsFontPreviewerRoute
   '/uz_/tools/image-resize': typeof UzToolsImageResizeRoute
   '/uz_/tools/loan-calculator': typeof UzToolsLoanCalculatorRoute
   '/uz_/tools/math-solver': typeof UzToolsMathSolverRoute
@@ -527,6 +545,7 @@ export interface FileRouteTypes {
     | '/ru/tools/color-palette'
     | '/ru/tools/currency-rates'
     | '/ru/tools/customs-calculator'
+    | '/ru/tools/font-previewer'
     | '/ru/tools/image-resize'
     | '/ru/tools/loan-calculator'
     | '/ru/tools/math-solver'
@@ -545,6 +564,7 @@ export interface FileRouteTypes {
     | '/uz/tools/color-palette'
     | '/uz/tools/currency-rates'
     | '/uz/tools/customs-calculator'
+    | '/uz/tools/font-previewer'
     | '/uz/tools/image-resize'
     | '/uz/tools/loan-calculator'
     | '/uz/tools/math-solver'
@@ -582,6 +602,7 @@ export interface FileRouteTypes {
     | '/ru/tools/color-palette'
     | '/ru/tools/currency-rates'
     | '/ru/tools/customs-calculator'
+    | '/ru/tools/font-previewer'
     | '/ru/tools/image-resize'
     | '/ru/tools/loan-calculator'
     | '/ru/tools/math-solver'
@@ -600,6 +621,7 @@ export interface FileRouteTypes {
     | '/uz/tools/color-palette'
     | '/uz/tools/currency-rates'
     | '/uz/tools/customs-calculator'
+    | '/uz/tools/font-previewer'
     | '/uz/tools/image-resize'
     | '/uz/tools/loan-calculator'
     | '/uz/tools/math-solver'
@@ -637,6 +659,7 @@ export interface FileRouteTypes {
     | '/ru_/tools/color-palette'
     | '/ru_/tools/currency-rates'
     | '/ru_/tools/customs-calculator'
+    | '/ru_/tools/font-previewer'
     | '/ru_/tools/image-resize'
     | '/ru_/tools/loan-calculator'
     | '/ru_/tools/math-solver'
@@ -655,6 +678,7 @@ export interface FileRouteTypes {
     | '/uz_/tools/color-palette'
     | '/uz_/tools/currency-rates'
     | '/uz_/tools/customs-calculator'
+    | '/uz_/tools/font-previewer'
     | '/uz_/tools/image-resize'
     | '/uz_/tools/loan-calculator'
     | '/uz_/tools/math-solver'
@@ -693,6 +717,7 @@ export interface RootRouteChildren {
   RuToolsColorPaletteRoute: typeof RuToolsColorPaletteRoute
   RuToolsCurrencyRatesRoute: typeof RuToolsCurrencyRatesRoute
   RuToolsCustomsCalculatorRoute: typeof RuToolsCustomsCalculatorRoute
+  RuToolsFontPreviewerRoute: typeof RuToolsFontPreviewerRoute
   RuToolsImageResizeRoute: typeof RuToolsImageResizeRoute
   RuToolsLoanCalculatorRoute: typeof RuToolsLoanCalculatorRoute
   RuToolsMathSolverRoute: typeof RuToolsMathSolverRoute
@@ -711,6 +736,7 @@ export interface RootRouteChildren {
   UzToolsColorPaletteRoute: typeof UzToolsColorPaletteRoute
   UzToolsCurrencyRatesRoute: typeof UzToolsCurrencyRatesRoute
   UzToolsCustomsCalculatorRoute: typeof UzToolsCustomsCalculatorRoute
+  UzToolsFontPreviewerRoute: typeof UzToolsFontPreviewerRoute
   UzToolsImageResizeRoute: typeof UzToolsImageResizeRoute
   UzToolsLoanCalculatorRoute: typeof UzToolsLoanCalculatorRoute
   UzToolsMathSolverRoute: typeof UzToolsMathSolverRoute
@@ -888,6 +914,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RuToolsCustomsCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ru_/tools/font-previewer': {
+      id: '/ru_/tools/font-previewer'
+      path: '/ru/tools/font-previewer'
+      fullPath: '/ru/tools/font-previewer'
+      preLoaderRoute: typeof RuToolsFontPreviewerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ru_/tools/image-resize': {
       id: '/ru_/tools/image-resize'
       path: '/ru/tools/image-resize'
@@ -1014,6 +1047,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UzToolsCustomsCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/uz_/tools/font-previewer': {
+      id: '/uz_/tools/font-previewer'
+      path: '/uz/tools/font-previewer'
+      fullPath: '/uz/tools/font-previewer'
+      preLoaderRoute: typeof UzToolsFontPreviewerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/uz_/tools/image-resize': {
       id: '/uz_/tools/image-resize'
       path: '/uz/tools/image-resize'
@@ -1125,6 +1165,7 @@ const rootRouteChildren: RootRouteChildren = {
   RuToolsColorPaletteRoute: RuToolsColorPaletteRoute,
   RuToolsCurrencyRatesRoute: RuToolsCurrencyRatesRoute,
   RuToolsCustomsCalculatorRoute: RuToolsCustomsCalculatorRoute,
+  RuToolsFontPreviewerRoute: RuToolsFontPreviewerRoute,
   RuToolsImageResizeRoute: RuToolsImageResizeRoute,
   RuToolsLoanCalculatorRoute: RuToolsLoanCalculatorRoute,
   RuToolsMathSolverRoute: RuToolsMathSolverRoute,
@@ -1143,6 +1184,7 @@ const rootRouteChildren: RootRouteChildren = {
   UzToolsColorPaletteRoute: UzToolsColorPaletteRoute,
   UzToolsCurrencyRatesRoute: UzToolsCurrencyRatesRoute,
   UzToolsCustomsCalculatorRoute: UzToolsCustomsCalculatorRoute,
+  UzToolsFontPreviewerRoute: UzToolsFontPreviewerRoute,
   UzToolsImageResizeRoute: UzToolsImageResizeRoute,
   UzToolsLoanCalculatorRoute: UzToolsLoanCalculatorRoute,
   UzToolsMathSolverRoute: UzToolsMathSolverRoute,

@@ -21,6 +21,7 @@ const TOOL_ARTWORK_PATHS: Record<string, string> = {
   "world-timezones": "/visuals/tools/world-timezones.webp",
   "uuid-generator": "/visuals/tools/uuid-generator.webp",
   "roof-calculator": "/visuals/tools/roof-calculator.webp",
+  "font-previewer": "/visuals/tools/font-previewer.webp",
 };
 
 export function ToolCardArtwork({ tool }: { tool: ToolDef }) {
