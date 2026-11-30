@@ -23,8 +23,6 @@ import { localeHomePath, localizedInfoPath } from "@/lib/i18n/config";
 import { getToolBySlug } from "@/lib/tools/catalog";
 import { seoHead } from "@/lib/seo";
 import {
-  CONTACT_EMAIL,
-  buildMailtoHref,
   sendFeedbackEmail,
   type FeedbackEmailPayload,
 } from "@/lib/contact/send-feedback";
@@ -193,7 +191,6 @@ export function ContactPage() {
   const [requestType, setRequestType] = useState<RequestType>("new-tool");
   const [toolSlug, setToolSlug] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
-  const [lastPayload, setLastPayload] = useState<FeedbackEmailPayload | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -220,7 +217,6 @@ export function ContactPage() {
       honeypot: String(data.get("_honey") || ""),
     };
 
-    setLastPayload(payload);
     setStatus("sending");
     try {
       const res = await sendFeedbackEmail(payload);
@@ -261,12 +257,6 @@ export function ContactPage() {
             <div>
               <b>{t("contact.privacyTitle")}</b>
               <p>{t("contact.privacyText")}</p>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-block mt-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
-              >
-                {CONTACT_EMAIL}
-              </a>
             </div>
           </div>
         </aside>
@@ -318,17 +308,7 @@ export function ContactPage() {
             <div className={`contact-status ${status}`} role="status">
               {status === "sending" && t("contact.sending")}
               {status === "success" && t("contact.success")}
-              {status === "error" && (
-                <span>
-                  {t("contact.error")}{" "}
-                  <a
-                    href={lastPayload ? buildMailtoHref(lastPayload) : `mailto:${CONTACT_EMAIL}`}
-                    className="underline font-semibold"
-                  >
-                    {CONTACT_EMAIL}
-                  </a>
-                </span>
-              )}
+              {status === "error" && t("contact.error")}
             </div>
           )}
 

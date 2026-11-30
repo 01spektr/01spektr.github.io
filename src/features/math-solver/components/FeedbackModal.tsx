@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Send, MessageSquare, CheckCircle2 } from 'lucide-react';
-import { CONTACT_EMAIL, buildMailtoHref, sendFeedbackEmail } from '@/lib/contact/send-feedback';
+import { sendFeedbackEmail } from '@/lib/contact/send-feedback';
 import { useLanguage } from '../context/LanguageContext';
 
 interface FeedbackModalProps {
@@ -239,16 +239,10 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
             {sendError && (
               <p className="text-xs text-red-600 dark:text-red-400">
                 {lang === 'ru'
-                  ? 'Не удалось отправить сообщение. '
+                  ? 'Не удалось отправить сообщение. Попробуйте ещё раз чуть позже.'
                   : lang === 'uz'
-                    ? 'Xabar yuborilmadi. '
-                    : 'Could not send message. '}
-                <a
-                  href={buildMailtoHref({ contact, topicLabel, tool: 'Math Solver', message })}
-                  className="underline font-semibold"
-                >
-                  {CONTACT_EMAIL}
-                </a>
+                    ? 'Xabar yuborilmadi. Birozdan so‘ng qayta urinib ko‘ring.'
+                    : 'Could not send message. Please try again later.'}
               </p>
             )}
 

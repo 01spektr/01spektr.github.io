@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Send, MessageSquare, CheckCircle2 } from 'lucide-react';
-import { CONTACT_EMAIL, buildMailtoHref, sendFeedbackEmail } from '@/lib/contact/send-feedback';
+import { sendFeedbackEmail } from '@/lib/contact/send-feedback';
 import { TranslationData } from '../locales/i18n';
 
 interface FeedbackModalProps {
@@ -172,12 +172,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
 
             {sendError && (
               <p className="text-xs text-red-600 dark:text-red-400">
-                <a
-                  href={buildMailtoHref({ contact, topicLabel, tool: 'Truck Fuel Calculator', message })}
-                  className="underline font-semibold"
-                >
-                  {CONTACT_EMAIL}
-                </a>
+                {t.feedbackSend}: error
               </p>
             )}
 
