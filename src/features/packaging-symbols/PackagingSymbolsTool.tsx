@@ -59,6 +59,8 @@ type SidebarCategory =
   | "weee"
   | "cert";
 
+const MAX_SELECTED_SYMBOLS = 10;
+
 const DEFAULT_SELECTED_IDS = [
   "wm-recycle",
   "rc-05-pp",
@@ -75,7 +77,7 @@ const COLOR_OPTIONS = [
 ];
 
 function getSidebarCategory(sym: PackagingSymbol): SidebarCategory {
-  if (["wm-recycle", "eco-tidyman", "eco-greendot", "eco-eu-organic", "eco-fsc", "eco-pefc", "eco-usda", "eco-eu-ecolabel", "eco-fairtrade"].includes(sym.id)) return "eco";
+  if (sym.id === "wm-recycle" || sym.id.startsWith("eco-")) return "eco";
   if (sym.id.startsWith("rc-") || sym.id.startsWith("wm-pap")) return "materials";
   if (sym.category === "medical") return "medical";
   if (sym.category === "textile") return "textile";
@@ -83,8 +85,8 @@ function getSidebarCategory(sym: PackagingSymbol): SidebarCategory {
   if (sym.id.startsWith("cos-") || sym.id === "con-pao-12m") return "cosmetics";
   if (sym.id === "con-food-safe" || sym.id === "con-estimated-e" || sym.id.startsWith("food-")) return "food";
   if (sym.id === "con-weee" || sym.id.startsWith("el-")) return "weee";
-  if (["con-eac", "con-ce", "con-rst", "con-fcc", "con-ukca", "cert-ul", "cert-tuv"].includes(sym.id)) return "cert";
-  if (sym.category === "ghs") return "safety";
+  if (sym.id.startsWith("cert-") || ["con-eac", "con-ce", "con-rst", "con-fcc", "con-ukca"].includes(sym.id)) return "cert";
+  if (sym.category === "ghs" || sym.id.startsWith("warn-")) return "safety";
   if (
     [
       "iso-0626-keep-dry",
@@ -95,6 +97,12 @@ function getSidebarCategory(sym: PackagingSymbol): SidebarCategory {
       "iso-0630-stack-limit",
       "med-humidity",
       "med-pressure",
+      "gost-no-freeze",
+      "gost-tropical",
+      "gost-hermetic",
+      "gost-perishable",
+      "gost-stack-weight-limit",
+      "gost-no-stack",
     ].includes(sym.id)
   ) {
     return "storage";
@@ -211,6 +219,7 @@ export const PackagingSymbolsTool: React.FC = () => {
         pdfReady: "PDF-макет скачан",
         pdfSubtitle: "Макет маркировки упаковки • Скачано с toolboxi.uz",
         svgCopied: "SVG-код макета скопирован",
+        maxLimitReached: "Можно выбрать максимум 10 знаков в одном макете",
         cats: {
           all: "Все знаки",
           eco: "Переработка и экология",
@@ -280,6 +289,7 @@ export const PackagingSymbolsTool: React.FC = () => {
         pdfReady: "PDF maket yuklandi",
         pdfSubtitle: "Qadoq markalash maketi • toolboxi.uz dan yuklandi",
         svgCopied: "SVG kodi nusxalandi",
+        maxLimitReached: "Bitta maketda ko‘pi bilan 10 ta belgi tanlash mumkin",
         cats: {
           all: "Barcha belgilar",
           eco: "Qayta ishlash va ekologiya",
@@ -349,6 +359,7 @@ export const PackagingSymbolsTool: React.FC = () => {
         pdfReady: "PDF layout downloaded",
         pdfSubtitle: "Packaging marking layout • Downloaded from toolboxi.uz",
         svgCopied: "SVG markup copied to clipboard",
+        maxLimitReached: "You can select up to 10 symbols per layout",
         cats: {
           all: "All symbols",
           eco: "Recycling & Eco",
@@ -445,9 +456,15 @@ export const PackagingSymbolsTool: React.FC = () => {
 
   const toggleSymbol = (id: string) => {
     setFocusedId(id);
-    setSelectedIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
-    );
+    if (!selectedIds.includes(id) && selectedIds.length >= MAX_SELECTED_SYMBOLS) {
+      toast.warning(copy.maxLimitReached);
+      return;
+    }
+    setSelectedIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      if (prev.length >= MAX_SELECTED_SYMBOLS) return prev;
+      return [...prev, id];
+    });
   };
 
   useEffect(() => {
@@ -459,7 +476,8 @@ export const PackagingSymbolsTool: React.FC = () => {
       const parsed = s
         .split(",")
         .map((id) => id.trim())
-        .filter((id) => validIds.has(id));
+        .filter((id) => validIds.has(id))
+        .slice(0, MAX_SELECTED_SYMBOLS);
       if (parsed.length > 0) {
         setSelectedIds(parsed);
         setFocusedId(parsed[0]);
@@ -996,11 +1014,11 @@ export const PackagingSymbolsTool: React.FC = () => {
         </div>
       </div>
 
-      {/* MAIN 3-COLUMN WORKSPACE matching reference */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        {/* PANEL 1 (Left 3 Cols): Vertical Category Sidebar */}
-        <div className="lg:col-span-3 bg-white dark:bg-[#121826] border border-slate-200/80 dark:border-white/10 rounded-2xl p-3.5 shadow-2xs print:hidden">
-          <h2 className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 px-2 pb-2.5">
+      {/* MAIN 3-COLUMN WORKSPACE */}
+      <div className="grid grid-cols-1 lg:grid-cols-[206px_minmax(0,1fr)_336px] xl:grid-cols-[224px_minmax(0,1fr)_356px] 2xl:grid-cols-[235px_minmax(0,1fr)_380px] gap-3.5 xl:gap-4 items-start">
+        {/* PANEL 1 (Left Compact Sidebar): Vertical Category Sidebar */}
+        <div className="bg-white dark:bg-[#121826] border border-slate-200/80 dark:border-white/10 rounded-2xl p-2.5 sm:p-3 shadow-2xs print:hidden">
+          <h2 className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 px-2 pb-2">
             {copy.catalogTitle}
           </h2>
 
@@ -1015,15 +1033,15 @@ export const PackagingSymbolsTool: React.FC = () => {
                   onClick={() => {
                     setActiveCat(item.id);
                   }}
-                  className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer text-left ${
+                  className={`flex items-center justify-between gap-1.5 px-2 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer text-left ${
                     active
                       ? "bg-[#2563eb] text-white shadow-2xs"
                       : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70"
                   }`}
                 >
-                  <span className="flex items-center gap-2 min-w-0">
+                  <span className="flex items-center gap-1.5 min-w-0">
                     <Icon
-                      className={`w-4 h-4 shrink-0 ${
+                      className={`w-3.5 h-3.5 shrink-0 ${
                         active ? "text-white" : "text-slate-400 dark:text-slate-500"
                       }`}
                     />
@@ -1044,8 +1062,8 @@ export const PackagingSymbolsTool: React.FC = () => {
           </nav>
         </div>
 
-        {/* PANEL 2 (Center 5 Cols): Search, Quick Material Chips & Symbol Grid */}
-        <div className="lg:col-span-5 bg-white dark:bg-[#121826] border border-slate-200/80 dark:border-white/10 rounded-2xl p-3.5 sm:p-4 shadow-2xs space-y-3 print:hidden">
+        {/* PANEL 2 (Center Expanded): Search & Larger 4-Column Symbol Grid */}
+        <div className="min-w-0 bg-white dark:bg-[#121826] border border-slate-200/80 dark:border-white/10 rounded-2xl p-3.5 sm:p-4 xl:p-5 shadow-2xs space-y-3.5 print:hidden">
           <div className="relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -1053,18 +1071,18 @@ export const PackagingSymbolsTool: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={copy.searchPlaceholder}
-              className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200/90 dark:border-slate-800 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#3b6ff5] transition"
+              className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200/90 dark:border-slate-800 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#3b6ff5] transition"
             />
           </div>
 
           {filteredSymbols.length === 0 ? (
-            <div className="py-14 text-center text-xs text-slate-500 dark:text-slate-400">
+            <div className="py-16 text-center text-xs text-slate-500 dark:text-slate-400">
               {copy.noResults}
             </div>
           ) : (
             <div
               onScroll={hideHoverCard}
-              className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 max-h-[540px] overflow-y-auto pr-1"
+              className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 xl:gap-3 max-h-[680px] overflow-y-auto overflow-x-hidden pr-1"
             >
               {filteredSymbols.map((sym) => {
                 const isSelected = selectedIds.includes(sym.id);
@@ -1073,7 +1091,7 @@ export const PackagingSymbolsTool: React.FC = () => {
                     key={sym.id}
                     onMouseEnter={(e) => showHoverCard(sym, e.currentTarget)}
                     onMouseLeave={hideHoverCard}
-                    className={`group relative rounded-xl border transition-all select-none ${
+                    className={`group relative min-w-0 rounded-xl border transition-all select-none ${
                       isSelected
                         ? "border-[#2563eb] bg-blue-50/40 dark:bg-blue-950/20 ring-1 ring-[#2563eb]/25"
                         : "border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0f1523] hover:border-[#2563eb]/50 hover:shadow-xs"
@@ -1083,27 +1101,27 @@ export const PackagingSymbolsTool: React.FC = () => {
                       type="button"
                       onClick={(e) => handleDownloadSingleSvg(e, sym)}
                       title="SVG"
-                      className="absolute top-1.5 left-1.5 z-10 opacity-0 group-hover:opacity-100 transition-opacity w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#2563eb] hover:text-white flex items-center justify-center cursor-pointer"
+                      className="absolute top-2 left-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity w-6 h-6 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#2563eb] hover:text-white flex items-center justify-center cursor-pointer"
                     >
-                      <Download className="w-3 h-3" />
+                      <Download className="w-3.5 h-3.5" />
                     </button>
 
                     <button
                       type="button"
                       onClick={() => toggleSymbol(sym.id)}
-                      className="w-full p-2 flex flex-col items-center text-center cursor-pointer"
+                      className="w-full min-w-0 p-2 sm:p-2.5 flex flex-col items-center text-center cursor-pointer overflow-hidden"
                     >
                       <span
-                        className={`absolute top-1.5 right-1.5 w-4 h-4 rounded-full flex items-center justify-center transition-colors ${
+                        className={`absolute top-2 right-2 w-5 h-5 rounded-full flex items-center justify-center transition-colors ${
                           isSelected
                             ? "bg-[#2563eb] text-white"
                             : "border border-slate-300 dark:border-slate-700 text-[#2563eb] bg-white dark:bg-slate-900 group-hover:border-[#2563eb]"
                         }`}
                       >
-                        {isSelected ? <Check className="w-2.5 h-2.5" /> : <Plus className="w-2.5 h-2.5" />}
+                        {isSelected ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
                       </span>
 
-                      <div className="w-12 h-12 mt-2 mb-1.5 rounded-lg bg-white p-1 flex items-center justify-center">
+                      <div className="w-[74%] aspect-square max-w-[84px] mt-3 mb-2 rounded-xl bg-white p-1.5 flex items-center justify-center">
                         <img
                           src={sym.dataUri}
                           alt={sym.name[locale]}
@@ -1112,7 +1130,7 @@ export const PackagingSymbolsTool: React.FC = () => {
                         />
                       </div>
 
-                      <p className="text-[11px] font-semibold text-slate-800 dark:text-slate-200 leading-tight line-clamp-2">
+                      <p className="w-full min-w-0 text-[11px] xl:text-xs font-semibold text-slate-800 dark:text-slate-200 leading-snug line-clamp-2 break-words overflow-hidden">
                         {sym.name[locale]}
                       </p>
                     </button>
@@ -1123,15 +1141,15 @@ export const PackagingSymbolsTool: React.FC = () => {
           )}
         </div>
 
-        {/* PANEL 3 (Right 4 Cols): Конструктор маркировки */}
-        <div className="lg:col-span-4 bg-white dark:bg-[#121826] border border-slate-200/80 dark:border-white/10 rounded-2xl p-4 shadow-2xs space-y-3.5 lg:sticky lg:top-20 print:border-none print:shadow-none print:p-0">
+        {/* PANEL 3 (Right): Конструктор маркировки */}
+        <div className="bg-white dark:bg-[#121826] border border-slate-200/80 dark:border-white/10 rounded-2xl p-4 shadow-2xs space-y-3.5 lg:sticky lg:top-20 print:border-none print:shadow-none print:p-0">
           <div className="flex items-center justify-between print:hidden">
             <div className="flex items-center gap-2">
               <h2 className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
                 {copy.constructorTitle}
               </h2>
               <span className="px-2 py-0.5 rounded-full bg-[#2563eb] text-white text-[11px] font-bold">
-                {selectedSymbols.length}
+                {selectedSymbols.length}/{MAX_SELECTED_SYMBOLS}
               </span>
             </div>
             {selectedIds.length > 0 && (
@@ -1336,7 +1354,7 @@ export const PackagingSymbolsTool: React.FC = () => {
 
           <div className="space-y-2 print:hidden">
             <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-              {copy.selectedCount} ({selectedSymbols.length})
+              {copy.selectedCount} ({selectedSymbols.length}/{MAX_SELECTED_SYMBOLS})
             </p>
             <div className="flex flex-wrap gap-1.5">
               {selectedSymbols.map((sym) => (
@@ -1556,7 +1574,7 @@ export const PackagingSymbolsTool: React.FC = () => {
             },
             {
               q: "Можно ли бесплатно использовать знаки на коммерческой упаковке?",
-              a: "Да, все 178 знаков можно бесплатно скачивать и печатать на коробках, этикетках, пакетах и в дизайн-макетах без регистрации и ограничений.",
+              a: "Да, все 270 знаков можно бесплатно скачивать и печатать на коробках, этикетках, пакетах и в дизайн-макетах без регистрации и ограничений.",
             },
           ],
           uz: [
@@ -1578,7 +1596,7 @@ export const PackagingSymbolsTool: React.FC = () => {
             },
             {
               q: "Belgilarni tijorat qadoqlarida bepul ishlatish mumkinmi?",
-              a: "Ha, katalogdagi barcha 178 ta belgini ro‘yxatdan o‘tmasdan bepul yuklab olish va mahsulot qadoqlarida chop etish mumkin.",
+              a: "Ha, katalogdagi barcha 270 ta belgini ro‘yxatdan o‘tmasdan bepul yuklab olish va mahsulot qadoqlarida chop etish mumkin.",
             },
           ],
           en: [
@@ -1600,7 +1618,7 @@ export const PackagingSymbolsTool: React.FC = () => {
             },
             {
               q: "Are these symbols free for commercial packaging and print?",
-              a: "Yes, all 178 symbols are free to download and use on commercial boxes, labels, and packaging artwork with no sign-up required.",
+              a: "Yes, all 270 symbols are free to download and use on commercial boxes, labels, and packaging artwork with no sign-up required.",
             },
           ],
         }[locale];

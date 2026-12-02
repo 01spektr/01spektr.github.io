@@ -11,7 +11,7 @@ export const TOOL_CARD_FEATURES: Record<string, ToolCardFeatureSet> = {
     feature("Сравнение, PNG и ZIP", "Compare, PNG & ZIP", "Solishtirish, PNG va ZIP"),
   ],
   "packaging-symbols": [
-    feature("178 знаков в векторе", "178 vector symbols", "178 ta vektor belgi"),
+    feature("270 знаков в векторе", "270 vector symbols", "270 ta vektor belgi"),
     feature("ГОСТ, ISO 780, 01–98", "ISO 780, 01–98, GHS", "ISO 780, 01–98, GHS"),
     feature("SVG, PDF и PNG", "SVG, PDF & PNG", "SVG, PDF va PNG"),
   ],
