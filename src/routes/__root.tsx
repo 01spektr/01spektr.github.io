@@ -9,6 +9,7 @@ import { Toaster } from "sonner";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { AppShell } from "@/components/layout/app-shell";
+import { CookieBanner } from "@/components/layout/cookie-banner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { I18nProvider } from "@/lib/i18n";
 import { ThemeProvider } from "@/lib/theme";
@@ -107,6 +108,7 @@ function RootComponent() {
                 <AppShell>
                   <Outlet />
                 </AppShell>
+                <CookieBanner />
                 <Toaster position="bottom-right" richColors />
               </TooltipProvider>
             </I18nProvider>

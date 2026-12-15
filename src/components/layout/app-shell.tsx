@@ -11,6 +11,8 @@ import { getToolBySlug } from "@/lib/tools/catalog";
 import { recordHistory } from "@/lib/tools/history";
 import { recordToolVisit } from "@/lib/tools/usage";
 import { ToolFeedbackPrompt } from "@/features/site-info/site-info";
+import { OtherToolsStrip } from "@/components/layout/other-tools-strip";
+import { localeFromHomePath } from "@/lib/i18n/config";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { t, locale } = useI18n();
@@ -84,6 +86,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="px-4 pb-5 lg:px-8 lg:pb-6">
             <ToolFeedbackPrompt slug={activeTool.slug} />
           </div>
+        )}
+        {localeFromHomePath(pathname) === null && (
+          <OtherToolsStrip currentSlug={activeTool?.slug} />
         )}
         <Footer />
       </div>

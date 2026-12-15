@@ -99,8 +99,8 @@ export function SiteFooter() {
           <a href={localizedInfoPath("about", locale)}>{t("footer.about")}</a>
           <a href={localizedInfoPath("contact", locale)}>{t("footer.contact")}</a>
           <Link to="/tools">{t("nav.all")}</Link>
-          <Link to="/privacy">{t("footer.privacy")}</Link>
-          <Link to="/terms">{t("footer.terms")}</Link>
+          <a href={localizedInfoPath("privacy", locale)}>{t("footer.privacy")}</a>
+          <a href={localizedInfoPath("terms", locale)}>{t("footer.terms")}</a>
         </nav>
       </div>
       <div className="tc-footer-bottom">

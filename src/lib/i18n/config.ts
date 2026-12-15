@@ -40,7 +40,7 @@ const LOCALIZED_TOOL_SLUGS = new Set([
   "packaging-symbols",
   "font-previewer",
 ]);
-const LOCALIZED_INFO_PAGES = new Set(["about", "contact"]);
+const LOCALIZED_INFO_PAGES = new Set(["about", "contact", "privacy", "terms"]);
 
 export function localeFromPath(path: string): Locale | null {
   const normalized = path.replace(/\/$/, "") || "/";
@@ -60,16 +60,16 @@ export function localizedCategoryPath(id: string, locale: Locale): string {
   return locale === DEFAULT_LOCALE ? `/categories/${id}` : `/${locale}/categories/${id}`;
 }
 
-export function localizedInfoPath(page: "about" | "contact", locale: Locale): string {
+export function localizedInfoPath(page: "about" | "contact" | "privacy" | "terms", locale: Locale): string {
   return locale === DEFAULT_LOCALE ? `/${page}` : `/${locale}/${page}`;
 }
 
 export function localizedPathForLocale(path: string, locale: Locale): string | null {
   const normalized = path.replace(/\/$/, "") || "/";
   if (localeFromHomePath(normalized) !== null) return localeHomePath(locale);
-  const infoMatch = normalized.match(/^\/(?:ru\/|uz\/)?(about|contact)$/);
+  const infoMatch = normalized.match(/^\/(?:ru\/|uz\/)?(about|contact|privacy|terms)$/);
   if (infoMatch && LOCALIZED_INFO_PAGES.has(infoMatch[1])) {
-    return localizedInfoPath(infoMatch[1] as "about" | "contact", locale);
+    return localizedInfoPath(infoMatch[1] as "about" | "contact" | "privacy" | "terms", locale);
   }
   const catMatch = normalized.match(/^\/(?:ru\/|uz\/)?categories\/([^/]+)$/);
   if (catMatch) {
