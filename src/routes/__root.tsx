@@ -60,6 +60,11 @@ function RootComponent() {
       <head>
         <HeadContent />
         <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2251381478448869"
+          crossOrigin="anonymous"
+        />
+        <script
           dangerouslySetInnerHTML={{
             __html: `(function(){var key="toolboxi:preload-recovery";window.addEventListener("vite:preloadError",function(event){event.preventDefault();if(!sessionStorage.getItem(key)){sessionStorage.setItem(key,"1");window.location.reload();}});window.addEventListener("load",function(){window.setTimeout(function(){sessionStorage.removeItem(key);},3000);});})();`,
           }}
